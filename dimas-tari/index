@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan Dimas & Tari</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-cream: #F9F6F0;
+            --card-sand: #EEDCC5;
+            --text-dark: #5C4033;
+            --accent-wood: #8B5A2B;
+            --white: #FFFFFF;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .couple-names {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Container Mobile First */
+        .wrapper {
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: var(--bg-cream);
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 20px rgba(92, 64, 51, 0.05);
+        }
+
+        /* Hero Section */
+        header.hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            background: linear-gradient(rgba(249, 246, 240, 0.7), rgba(249, 246, 240, 0.9)), 
+                        radial-gradient(circle, var(--card-sand) 0%, var(--bg-cream) 80%);
+            position: relative;
+        }
+
+        .hero-top p {
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-wood);
+            margin-bottom: 12px;
+        }
+
+        .hero-center h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+
+        .hero-center p {
+            font-size: 1rem;
+            max-width: 320px;
+            margin: 0 auto 24px auto;
+            color: #6d4c41;
+        }
+
+        .date-location {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--accent-wood);
+            margin-bottom: 30px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 280px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-wood);
+            color: var(--white);
+            padding: 14px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(139, 90, 43, 0.2);
+            min-height: 48px;
+        }
+
+        .btn:hover {
+            background-color: #704721;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--accent-wood);
+            color: var(--accent-wood);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--card-sand);
+            color: var(--text-dark);
+        }
+
+        /* Sections General */
+        section {
+            padding: 60px 24px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+
+        .divider {
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent-wood);
+            margin: 0 auto 24px auto;
+            opacity: 0.4;
+        }
+
+        /* Story Section */
+        .story-card {
+            background-color: var(--card-sand);
+            padding: 32px 24px;
+            border-radius: 16px;
+            margin-top: 16px;
+            box-shadow: 0 4px 15px rgba(92, 64, 51, 0.05);
+        }
+
+        .prewed-placeholder {
+            width: 100%;
+            height: 220px;
+            background-color: #dfceb5;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-wood);
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            border: 1px dashed var(--accent-wood);
+        }
+
+        /* Countdown */
+        .countdown-container {
+            background-color: var(--white);
+            padding: 30px 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(92, 64, 51, 0.03);
+            margin-top: 10px;
+        }
+
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .countdown-box {
+            background-color: var(--bg-cream);
+            padding: 12px 4px;
+            border-radius: 8px;
+        }
+
+        .countdown-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-wood);
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .countdown-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--text-dark);
+            margin-top: 4px;
+        }
+
+        /* Schedule & Location */
+        .event-card {
+            background-color: var(--card-sand);
+            padding: 30px 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .event-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .event-detail {
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            color: #4a3328;
+        }
+
+        .note {
+            font-size: 0.8rem;
+            font-style: italic;
+            color: #8c7365;
+            margin-top: 12px;
+            margin-bottom: 16px;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            height: 150px;
+            background-color: var(--card-sand);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: var(--accent-wood);
+            border: 1px dashed var(--accent-wood);
+            text-align: center;
+            padding: 10px;
+        }
+
+        /* RSVP Form */
+        .rsvp-form {
+            background-color: var(--white);
+            padding: 30px 20px;
+            border-radius: 16px;
+            text-align: left;
+            box-shadow: 0 4px 15px rgba(92, 64, 51, 0.03);
+            margin-top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dcd3c5;
+            border-radius: 8px;
+            background-color: var(--bg-cream);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-wood);
+        }
+
+        .system-status {
+            font-size: 0.85rem;
+            color: var(--accent-wood);
+            text-align: center;
+            margin-top: 12px;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #f0e6d6;
+            padding: 60px 24px;
+            text-align: center;
+        }
+
+        footer h2 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        footer p {
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+            color: #6d4c41;
+        }
+
+        .signature {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-wood);
+            margin-top: 12px;
+        }
+
+        /* Floating Audio Control */
+        .audio-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            background-color: var(--accent-wood);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            cursor: pointer;
+            z-index: 1000;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .audio-control:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <!-- Hero Section -->
+        <header class="hero" id="home">
+            <div class="hero-top">
+                <p>Undangan Pernikahan</p>
+            </div>
+            <div class="hero-center">
+                <h1>Dimas & Tari</h1>
+                <p>Dengan penuh sukacita, kami mengundang Anda untuk hadir di hari istimewa kami.</p>
+                <div class="date-location">
+                    18 Oktober 2027<br>Yogyakarta
+                </div>
+            </div>
+            <div class="hero-actions">
+                <a href="#story" class="btn">Lihat Undangan</a>
+                <a href="#rsvp" class="btn btn-outline">Konfirmasi Kehadiran</a>
+            </div>
+        </header>
+
+        <!-- Kisah Cinta Section -->
+        <section id="story">
+            <h2 class="section-title">Kisah Kami</h2>
+            <div class="divider"></div>
+            <p style="font-size: 0.95rem; color: #6d4c41; margin-bottom: 20px;">
+                Hari bahagia kita
+            </p>
+            
+            <div class="story-card">
+                <div class="prewed-placeholder">
+                    [BELUM DIISI - Menunggu foto prewedding]
+                </div>
+                <p style="font-size: 0.95rem; text-align: justify; line-height: 1.7;">
+                    Setiap perjalanan punya cerita dan momen-momen yang layak dikenang. Kini, Dimas & Tari ingin merayakan satu babak istimewa bersama keluarga dan sahabat terkasih.<br><br>
+                    Dengan penuh kebahagiaan, kami mengundang Anda untuk menjadi bagian dari hari kami.
+                </p>
+            </div>
+        </section>
+
+        <!-- Hitung Mundur Section -->
+        <section style="padding-top: 0;">
+            <div class="countdown-container">
+                <h3 style="font-size: 1.5rem; margin-bottom: 8px;">Menuju Hari Istimewa</h3>
+                <p style="font-size: 0.85rem; color: #7c6255;">Hitung mundur menuju 18 Oktober 2027.</p>
+                
+                <div class="countdown-grid">
+                    <div class="countdown-box">
+                        <div class="countdown-number" id="days">00</div>
+                        <div class="countdown-label">Hari</div>
+                    </div>
+                    <div class="countdown-box">
+                        <div class="countdown-number" id="hours">00</div>
+                        <div class="countdown-label">Jam</div>
+                    </div>
+                    <div class="countdown-box">
+                        <div class="countdown-number" id="minutes">00</div>
+                        <div class="countdown-label">Menit</div>
+                    </div>
+                    <div class="countdown-box">
+                        <div class="countdown-number" id="seconds">00</div>
+                        <div class="countdown-label">Detik</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Jadwal & Lokasi -->
+        <section id="schedule">
+            <h2 class="section-title">Jadwal & Lokasi</h2>
+            <div class="divider"></div>
+            
+            <div class="event-card">
+                <h3>Akad / Pemberkatan</h3>
+                <div class="event-detail"><strong>Tanggal:</strong> 18 Oktober 2027</div>
+                <div class="event-detail"><strong>Waktu:</strong> [BELUM DIISI]</div>
+                <div class="event-detail"><strong>Tempat:</strong> Yogyakarta</div>
+                <p class="note">Detail waktu dan alamat acara akan ditambahkan setelah tersedia.</p>
+                <button class="btn btn-outline" style="width: 100%; font-size: 0.85rem; padding: 10px;" onclick="alert('Google Maps: [BELUM TERSEDIA]')">Google Maps — [BELUM TERSEDIA]</button>
+            </div>
+
+            <div class="event-card">
+                <h3>Resepsi</h3>
+                <div class="event-detail"><strong>Tanggal:</strong> 18 Oktober 2027</div>
+                <div class="event-detail"><strong>Waktu:</strong> [BELUM DIISI]</div>
+                <div class="event-detail"><strong>Tempat:</strong> Yogyakarta</div>
+                <p class="note">Detail waktu dan alamat acara akan ditambahkan setelah tersedia.</p>
+                <button class="btn btn-outline" style="width: 100%; font-size: 0.85rem; padding: 10px;" onclick="alert('Google Maps: [BELUM TERSEDIA]')">Google Maps — [BELUM TERSEDIA]</button>
+            </div>
+        </section>
+
+        <!-- Galeri Placeholder -->
+        <section style="padding-top: 0;">
+            <h2 class="section-title">Galeri Momen</h2>
+            <div class="divider"></div>
+            <div class="gallery-grid">
+                <div class="gallery-item">[BELUM DIISI - Foto 1]</div>
+                <div class="gallery-item">[BELUM DIISI - Foto 2]</div>
+                <div class="gallery-item">[BELUM DIISI - Foto 3]</div>
+                <div class="gallery-item">[BELUM DIISI - Foto 4]</div>
+            </div>
+        </section>
+
+        <!-- RSVP Form -->
+        <section id="rsvp">
+            <h2 class="section-title">RSVP</h2>
+            <div class="divider"></div>
+            <p style="font-size: 0.95rem; color: #6d4c41; margin-bottom: 16px;">
+                Kehadiran Anda berarti bagi kami. Mohon konfirmasi kehadiran melalui formulir RSVP berikut.
+            </p>
+
+            <div class="rsvp-form">
+                <form id="rsvpForm" onsubmit="handleRSVP(event)">
+                    <div class="form-group">
+                        <label for="name">Nama Lengkap</label>
+                        <input type="text" id="name" class="form-control" placeholder="Masukkan nama Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">Jumlah Tamu</label>
+                        <select id="guests" class="form-control">
+                            <option value="1">1 Orang</option>
+                            <option value="2">2 Orang</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="status">Konfirmasi Kehadiran</label>
+                        <select id="status" class="form-control">
+                            <option value="Hadir">Hadir</option>
+                            <option value="Berhalangan">Berhalangan Hadir</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Kirim Konfirmasi</button>
+                </form>
+                <div class="system-status">
+                    Tautan/formulir RSVP: <strong>[BELUM TERSEDIA]</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- Penutup -->
+        <footer>
+            <h2 class="section-title" style="font-size: 1.8rem;">Terima Kasih</h2>
+            <div class="divider"></div>
+            <p>
+                Terima kasih atas doa, perhatian, dan kasih yang diberikan kepada kami. Kami berharap dapat merayakan hari istimewa ini bersama Anda.
+            </p>
+            <p style="font-weight: 600; color: var(--text-dark);">
+                Sampai bertemu di Yogyakarta, 18 Oktober 2027.
+            </p>
+            <div class="signature">
+                Dimas & Tari
+            </div>
+        </footer>
+    </div>
+
+    <!-- Floating Audio Control Simulation -->
+    <div class="audio-control" id="audioToggle" title="Putar/Hentikan Musik">
+        ♪
+    </div>
+
+    <script>
+        // Countdown Timer Script
+        const weddingDate = new Date("October 18, 2027 00:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // RSVP Handler Simulation
+        function handleRSVP(event) {
+            event.preventDefault();
+            alert("Terima kasih! Simulasi RSVP berhasil dicatat. (Sistem tautan utama saat ini: [BELUM TERSEDIA])");
+            document.getElementById("rsvpForm").reset();
+        }
+
+        // Audio Toggle Simulation
+        const audioToggle = document.getElementById("audioToggle");
+        let isPlaying = false;
+        audioToggle.addEventListener("click", () => {
+            isPlaying = !isPlaying;
+            if(isPlaying) {
+                audioToggle.style.backgroundColor = "#5C4033";
+                audioToggle.innerText = "❚❚";
+                alert("Simulasi Musik Latar: Diputar (File audio belum diunggah)");
+            } else {
+                audioToggle.style.backgroundColor = "#8B5A2B";
+                audioToggle.innerText = "♪";
+                alert("Simulasi Musik Latar: Dijeda");
+            }
+        });
+    </script>
+</body>
+</html>
